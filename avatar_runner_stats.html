@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.D.O.S // GİZLİ VERİTABANI</title>
+    <style>
+        /* SİBER TEMALI TASARIM KODLARI */
+        body {
+            background-color: #050a05;
+            color: #00ff64;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            border: 2px solid #00ff64;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 0 20px rgba(0, 255, 100, 0.2);
+            position: relative;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 1px solid #005020;
+            padding-bottom: 10px;
+            text-shadow: 0 0 10px #00ff64;
+            font-size: 1.5rem;
+        }
+        .status {
+            font-size: 1.2em;
+            color: #fff;
+            background-color: #b30000;
+            padding: 5px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            border-bottom: 1px dotted #004411;
+            font-size: 1.1em;
+        }
+        .val { font-weight: bold; color: #ccffcc; }
+        .scanline {
+            position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background-color: rgba(0, 255, 100, 0.3);
+            animation: scan 3s linear infinite; pointer-events: none;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+        .footer { margin-top: 20px; font-size: 0.8em; text-align: center; color: #008833; }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="container">
+        <h1>GİZLİ PERSONEL DOSYASI</h1>
+        <p style="text-align: center;">[CLASSIFIED INFORMATION - EYES ONLY]</p>
+        
+        <div class="status">DURUM: AKTİF GÖREVDE</div>
+
+        <div class="data-row">
+            <span>OPERATÖR:</span>
+            <span id="p_name" class="val">YÜKLENİYOR...</span>
+        </div>
+        <div class="data-row">
+            <span>YETKİ SEVİYESİ:</span>
+            <span id="p_rank" class="val">---</span>
+        </div>
+        <div class="data-row">
+            <span>EN YÜKSEK SKOR:</span>
+            <span id="p_score" class="val" style="color: #ffcc00;">000000</span>
+        </div>
+        <div class="data-row">
+            <span>SON ERİŞİM:</span>
+            <span id="date" class="val"></span>
+        </div>
+
+        <p style="color: #aff; font-size: 0.9em; margin-top: 30px;">
+            >> SİSTEM RAPORU: Yukarıdaki veriler T.D.O.S (Turkish Defense OS) yerel terminalinden başarıyla aktarılmıştır. Biyometrik doğrulama tamamlandı.
+        </p>
+
+        <div class="footer">
+            T.D.O.S v9.0.4 // SECURE UPLINK
+        </div>
+    </div>
+
+    <script>
+        // SİHİR BURADA GERÇEKLEŞİYOR
+        // 1. Tarihi o anki tarih yap
+        document.getElementById('date').innerText = new Date().toLocaleString();
+
+        // 2. Adres çubuğundaki ?name=... kısmını oku
+        const params = new URLSearchParams(window.location.search);
+        
+        const name = params.get('name');
+        const score = params.get('score');
+        const rank = params.get('rank');
+
+        // 3. Okunan verileri sayfadaki kutulara yaz
+        if (name) document.getElementById('p_name').innerText = name;
+        else document.getElementById('p_name').innerText = "BİLİNMEYEN";
+
+        if (score) document.getElementById('p_score').innerText = score;
+        
+        if (rank) document.getElementById('p_rank').innerText = rank;
+        else document.getElementById('p_rank').innerText = "ROOKIE";
+    </script>
+</body>
+</html>
